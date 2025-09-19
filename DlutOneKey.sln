@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DlutOneKey", "DlutOneKey\DlutOneKey.csproj", "{9BE37BCB-8130-4B62-A116-F6AB1D6BA76B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DlutOneKey.Web", "DlutOneKey.Web\DlutOneKey.Web.csproj", "{33E22EC0-196E-465F-AC41-D74BD230E67C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9BE37BCB-8130-4B62-A116-F6AB1D6BA76B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9BE37BCB-8130-4B62-A116-F6AB1D6BA76B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9BE37BCB-8130-4B62-A116-F6AB1D6BA76B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9BE37BCB-8130-4B62-A116-F6AB1D6BA76B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33E22EC0-196E-465F-AC41-D74BD230E67C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33E22EC0-196E-465F-AC41-D74BD230E67C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33E22EC0-196E-465F-AC41-D74BD230E67C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33E22EC0-196E-465F-AC41-D74BD230E67C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E5EDB8E8-3225-49B0-BB85-DB2E9E0CDBA9}
+	EndGlobalSection
+EndGlobal
