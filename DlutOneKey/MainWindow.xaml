@@ -3,22 +3,22 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:DlutOneKey"
+        xmlns:local="clr-namespace:DlutOneKey.Controls"
         mc:Ignorable="d"
-        Title="大连理工大学一键选课" Height="800" Width="450">
+        Title="大连理工大学一键选课" Height="800" Width="450" Topmost="True">
     <Grid>
         <DockPanel>
             <Menu DockPanel.Dock="Top">
-                <MenuItem Header="文件"></MenuItem>
+                <MenuItem Header="文件">
+                    <MenuItem Header="导入" Click="Import_Click"/>
+                </MenuItem>
                 <MenuItem Header="帮助">
                     <MenuItem Header="关于" Click="About_Click"/>
                 </MenuItem>
             </Menu>
-            <StackPanel x:Name="ItemsGrid">
-                <Button Content="TestInput" Click="TestInput_Click"/>
-                <Button Content="Input" Click="Input_Click"/>
-            </StackPanel>
+            <ScrollViewer>
+                <StackPanel x:Name="ItemsPanel" Margin="15 5 15 5"/>
+            </ScrollViewer>
         </DockPanel>
-
     </Grid>
 </Window>

@@ -15,26 +15,26 @@ namespace DlutOneKey.Web
 
         public void ReadyForInput()
         {
-            // 4. 获取所有窗口句柄
+            // 获取所有窗口句柄
             var handles = driver.WindowHandles;
 
-            // 5. 切换到最新选项卡（C# 中集合索引从0开始）
+            // 切换到最新选项卡（C# 中集合索引从0开始）
             driver.SwitchTo().Window(handles[handles.Count - 1]);
 
         }
 
-        public void InputClassId()
+        public void SelectClassByClassId(string classId)
         {
             try
             {
                 ReadyForInput();
-
+                //按下重置按钮
                 var resetButton = driver.FindElement(By.XPath("html/body/div/div[2]/div[2]/div[2]/div[2]/div/div/div/div/div[16]/input"));
                 resetButton.Click();
-
+                //输入教学班代码
                 var classIdInput = driver.FindElement(By.XPath("html/body/div/div[2]/div[2]/div[2]/div[2]/div/div/div/div/div[2]/input"));
-                classIdInput.SendKeys("1000310510060.05");
-
+                classIdInput.SendKeys(classId);
+                //按下选课按钮
                 var selectButton = driver.FindElement(By.ClassName("course-select"));
                 selectButton.Click();
             }
