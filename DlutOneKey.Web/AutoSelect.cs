@@ -25,11 +25,11 @@ namespace DlutOneKey.Web
 
                     operations.SelectClassByClassId(classId);
                     string result = operations.GetSelectResult();
-                    Console.WriteLine($"Class ID: {classId}, Result: {result}");
+                    Console.WriteLine($"{classId} {result}。");
 
                     if (result.Contains("选课成功"))
                     {
-                        Console.WriteLine($"Successfully selected class {classId}. Stopping auto-selection.");
+                        Console.WriteLine($"S{classId} 选课成功。停止继续自动选课。");
                         break;
                     }
 

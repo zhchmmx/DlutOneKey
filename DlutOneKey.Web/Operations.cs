@@ -37,6 +37,7 @@ namespace DlutOneKey.Web
                 //按下选课按钮
                 var selectButton = driver.FindElement(By.ClassName("course-select"));
                 selectButton.Click();
+                Console.WriteLine($"已按下 {classId} 的选课按钮。");
             }
             catch (Exception e)
             {
@@ -48,6 +49,7 @@ namespace DlutOneKey.Web
         {
             var closeButton = driver.FindElement(By.XPath("html/body/div[4]/div[3]/div/div/div[3]/button"));
             closeButton.Click();
+            Console.WriteLine("已按下关闭按钮。");
         }
 
         public string GetSelectResult()
