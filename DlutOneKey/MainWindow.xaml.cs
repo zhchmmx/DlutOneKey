@@ -1,4 +1,5 @@
-﻿using DlutOneKey.Web;
+﻿using DlutOneKey.Controls;
+using DlutOneKey.Web;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -18,8 +19,6 @@ namespace DlutOneKey
     public partial class MainWindow : Window
     {
         Operations operations = new Operations();
-
-
         public MainWindow()
         {
             InitializeComponent();
@@ -30,12 +29,11 @@ namespace DlutOneKey
         }
         private void About_Click(object sender, RoutedEventArgs e)
         {
-
+            MessageBox.Show("DLUT OneKey\nBy zhchmmx", "关于", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void Import_Click(object sender, RoutedEventArgs e)
         {
-            ItemsPanel.Children.Clear();
             var openFileDialog = new Microsoft.Win32.OpenFileDialog
             {
                 Filter = "文本文件 (*.txt)|*.txt",
@@ -43,6 +41,11 @@ namespace DlutOneKey
             };
             if (openFileDialog.ShowDialog() == true)
             {
+                TabItem tabItem = new TabItem();
+                tabItem.Header = System.IO.Path.GetFileName(openFileDialog.FileName);
+                ScrollViewer scrollViewer = new ScrollViewer();
+                StackPanel stackPanel = new StackPanel();
+                scrollViewer.Content = stackPanel;
                 string filePath = openFileDialog.FileName;
                 var ClassIds = new List<string>();
                 try
@@ -61,9 +64,46 @@ namespace DlutOneKey
                 }
                 foreach (var item in ClassIds)
                 {
-                    ItemsPanel.Children.Add(new Controls.ClassItem(item));
+                    stackPanel.Children.Add(new Controls.ClassItem(item));
                 }
+
+                tabItem.Content = scrollViewer;
+                MainTab.Items.Add(tabItem);
+                MainTab.SelectedItem = tabItem;
             }
+        }
+
+        private void StartAutoSelection_Click(object sender, RoutedEventArgs e)
+        {
+            Web.AutoSelect.StartAutoSelect(operations, GetAllClassIds());
+        }
+
+        private List<string> GetAllClassIds()
+        {
+            List<string> classIds = new List<string>();
+            try
+            {
+                TabItem selectedTab = MainTab.SelectedItem as TabItem;
+                ScrollViewer scrollViewer = selectedTab.Content as ScrollViewer;
+                StackPanel stackPanel = scrollViewer.Content as StackPanel;
+                foreach (var item in stackPanel.Children)
+                {
+                    ClassItem classItem = item as ClassItem;
+                    classIds.Add(classItem.ClassIdTextBox.Text);
+                }
+                return classIds;
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("请先导入教学班代码列表。");
+                return classIds;
+            }
+
+        }
+
+        private void StopAutoSelection_Click(object sender, RoutedEventArgs e)
+        {
+            Web.AutoSelect.StopAutoSelect();
         }
     }
 }

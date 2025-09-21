@@ -44,6 +44,18 @@ namespace DlutOneKey.Web
             }
 
         }
+        public void ClickCloseButton()
+        {
+            var closeButton = driver.FindElement(By.XPath("html/body/div[4]/div[3]/div/div/div[3]/button"));
+            closeButton.Click();
+        }
+
+        public string GetSelectResult()
+        {
+            var selectResult = driver.FindElement(By.XPath("html/body/div[4]/div[3]/div/div/div[2]/h1"));
+            return selectResult.Text;
+        }
+
     }
 
 }
