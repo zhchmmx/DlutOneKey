@@ -93,9 +93,10 @@ namespace DlutOneKey
                 }
                 return classIds;
             }
-            catch (Exception)
+            catch (Exception e)
             {
                 MessageBox.Show("请先导入教学班代码列表。");
+                Console.WriteLine(e);
                 return classIds;
             }
 
