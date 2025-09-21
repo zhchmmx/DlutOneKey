@@ -10,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Threading;
 
 namespace DlutOneKey
 {
@@ -19,6 +20,7 @@ namespace DlutOneKey
     public partial class MainWindow : Window
     {
         Operations operations = new Operations();
+        private CancellationTokenSource _autoSelectCts;
         public MainWindow()
         {
             InitializeComponent();
@@ -73,12 +75,27 @@ namespace DlutOneKey
             }
         }
 
-        private void StartAutoSelection_Click(object sender, RoutedEventArgs e)
+        private async void StartAutoSelection_Click(object sender, RoutedEventArgs e)
         {
-            Web.AutoSelect.StartAutoSelect(operations, GetAllClassIds());
+            _autoSelectCts = new CancellationTokenSource();
+            for (int i = 0; i < MainTab.Items.Count; i++)
+            {
+                try
+                {
+                    await Web.AutoSelect.StartAutoSelect(operations, GetCurrentClassIds(), _autoSelectCts.Token);
+                }
+                catch (OperationCanceledException)
+                {
+                    Console.WriteLine("已跳过当前课程选课。");
+                    break;
+                }
+                MainTab.SelectedIndex = MainTab.SelectedIndex + 1;
+                if (_autoSelectCts.Token.IsCancellationRequested)
+                    break;
+            }
         }
 
-        private List<string> GetAllClassIds()
+        private List<string> GetCurrentClassIds()
         {
             List<string> classIds = new List<string>();
             try
@@ -104,7 +121,11 @@ namespace DlutOneKey
 
         private void StopAutoSelection_Click(object sender, RoutedEventArgs e)
         {
-            Web.AutoSelect.StopAutoSelect();
+            if (_autoSelectCts != null && !_autoSelectCts.IsCancellationRequested)
+            {
+                _autoSelectCts.Cancel();
+                Console.WriteLine("已跳过当前课程选课。");
+            }
         }
     }
 }

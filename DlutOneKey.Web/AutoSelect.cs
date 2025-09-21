@@ -9,47 +9,37 @@ namespace DlutOneKey.Web
 {
     public class AutoSelect
     {
-        private static CancellationTokenSource _cts;
 
-        public static void StartAutoSelect(Operations operations, List<string> classIds)
+        public static async Task StartAutoSelect(Operations operations, List<string> classIds, CancellationToken? token = null)
         {
-            _cts = new CancellationTokenSource();
-            var token = _cts.Token;
-
-            Task.Run(async () =>
+            var ct = token ?? CancellationToken.None;
+            foreach (var classId in classIds)
             {
-                foreach (var classId in classIds)
+                if (ct.IsCancellationRequested)
+                    break;
+
+                operations.SelectClassByClassId(classId);
+                string result = operations.GetSelectResult();
+                Console.WriteLine($"{classId} {result}。");
+
+                if (result.Contains("选课成功"))
                 {
-                    if (token.IsCancellationRequested)
-                        break;
-
-                    operations.SelectClassByClassId(classId);
-                    string result = operations.GetSelectResult();
-                    Console.WriteLine($"{classId} {result}。");
-
-                    if (result.Contains("选课成功"))
-                    {
-                        Console.WriteLine($"S{classId} 选课成功。停止继续自动选课。");
-                        break;
-                    }
-
-                    operations.ClickCloseButton();
-
-                    try
-                    {
-                        await Task.Delay(1000, token);
-                    }
-                    catch (TaskCanceledException)
-                    {
-                        break;
-                    }
+                    Console.WriteLine($"{classId}选课成功。停止该门课的自动选课。");
+                    break;
                 }
-            }, token);
+
+                operations.ClickCloseButton();
+
+                try
+                {
+                    await Task.Delay(1000, ct);
+                }
+                catch (TaskCanceledException)
+                {
+                    break;
+                }
+            }
         }
 
-        public static void StopAutoSelect()
-        {
-            _cts?.Cancel();
-        }
     }
 }

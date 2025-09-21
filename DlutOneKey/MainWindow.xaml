@@ -14,7 +14,7 @@
                 </MenuItem>
                 <MenuItem Header="操作">
                     <MenuItem Header="开始自动选课" Click="StartAutoSelection_Click"/>
-                    <MenuItem Header="停止自动选课" Click="StopAutoSelection_Click"/>
+                    <MenuItem Header="跳过当前课程的自动选课" Click="StopAutoSelection_Click"/>
                 </MenuItem>
                 <MenuItem Header="帮助">
                     <MenuItem Header="关于" Click="About_Click"/>

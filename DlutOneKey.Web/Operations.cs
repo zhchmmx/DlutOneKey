@@ -48,7 +48,16 @@ namespace DlutOneKey.Web
         public void ClickCloseButton()
         {
             var closeButton = driver.FindElement(By.XPath("html/body/div[4]/div[3]/div/div/div[3]/button"));
-            closeButton.Click();
+            try
+            {
+                closeButton.Click();
+            }
+            catch (OpenQA.Selenium.ElementNotInteractableException)
+            {
+
+                Console.WriteLine("需要手动操作！");
+            }
+
             Console.WriteLine("已按下关闭按钮。");
         }
 
