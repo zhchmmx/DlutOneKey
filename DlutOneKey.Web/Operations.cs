@@ -1,6 +1,7 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Edge;
 using OpenQA.Selenium.Support.UI;
+using System.Windows;
 namespace DlutOneKey.Web
 {
     public class Operations
@@ -8,9 +9,7 @@ namespace DlutOneKey.Web
         IWebDriver driver = new EdgeDriver(Environment.CurrentDirectory);
         public Operations()
         {
-
             driver.Navigate().GoToUrl("http://jxgl.dlut.edu.cn/student/for-std/course-select/single-student/turns");
-
         }
 
         public void ReadyForInput()
@@ -19,6 +18,7 @@ namespace DlutOneKey.Web
             var handles = driver.WindowHandles;
 
             // 切换到最新选项卡（C# 中集合索引从0开始）
+            // 这玩意有时候不好使，所以必须保证浏览器里只有一个标签页
             driver.SwitchTo().Window(handles[handles.Count - 1]);
 
         }
@@ -52,10 +52,9 @@ namespace DlutOneKey.Web
             {
                 closeButton.Click();
             }
-            catch (OpenQA.Selenium.ElementNotInteractableException)
+            catch (ElementNotInteractableException)
             {
-
-                Console.WriteLine("需要手动操作！");
+                MessageBox.Show("需要手动操作！请在手动操作结束之后，点击此处的确定按钮","需要手动操作",MessageBoxButton.OK);
             }
 
             Console.WriteLine("已按下关闭按钮。");
