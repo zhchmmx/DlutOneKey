@@ -65,6 +65,7 @@ namespace DlutOneKey
                         if (!string.IsNullOrWhiteSpace(line))
                         {
                             ClassIds.Add(line);
+                            
                         }
                     }
                 }

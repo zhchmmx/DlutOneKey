@@ -29,15 +29,17 @@ namespace DlutOneKey.Web
             {
                 ReadyForInput();
                 //按下重置按钮
-                var resetButton = driver.FindElement(By.XPath("html/body/div/div[2]/div[2]/div[2]/div[2]/div/div/div/div/div[16]/input"));
+                var resetButton = driver.FindElement(By.XPath("//div[1]/div/div/div/div[16]/input"));
                 resetButton.Click();
                 //输入教学班代码
-                var classIdInput = driver.FindElement(By.XPath("html/body/div/div[2]/div[2]/div[2]/div[2]/div/div/div/div/div[2]/input"));
+                var classIdInput = driver.FindElement(By.XPath("//*[@id=\"suitable-lessons\"]/div[1]/div/div/div/div[2]/input"));
                 classIdInput.SendKeys(classId);
                 //按下选课按钮
                 var selectButton = driver.FindElement(By.ClassName("course-select"));
                 selectButton.Click();
                 Console.WriteLine($"已按下 {classId} 的选课按钮。");
+
+
             }
             catch (Exception e)
             {
@@ -54,7 +56,7 @@ namespace DlutOneKey.Web
             }
             catch (ElementNotInteractableException)
             {
-                MessageBox.Show("需要手动操作！请在手动操作结束之后，点击此处的确定按钮","需要手动操作",MessageBoxButton.OK);
+                MessageBox.Show("需要手动操作！请在手动操作结束之后，点击此处的确定按钮", "需要手动操作", MessageBoxButton.OK);
             }
 
             Console.WriteLine("已按下关闭按钮。");
