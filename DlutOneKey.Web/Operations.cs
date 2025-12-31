@@ -2,6 +2,8 @@ using OpenQA.Selenium;
 using OpenQA.Selenium.Edge;
 using OpenQA.Selenium.Support.UI;
 using System.Windows;
+using OpenQA.Selenium.DevTools;
+
 namespace DlutOneKey.Web
 {
     public class Operations
@@ -38,12 +40,14 @@ namespace DlutOneKey.Web
                 var selectButton = driver.FindElement(By.ClassName("course-select"));
                 selectButton.Click();
                 Console.WriteLine($"已按下 {classId} 的选课按钮。");
+                Logger.Log($"已按下 {classId} 的选课按钮。");
 
 
             }
             catch (Exception e)
             {
                 Console.WriteLine(e);
+                Logger.Log(e);
             }
 
         }
@@ -56,10 +60,11 @@ namespace DlutOneKey.Web
             }
             catch (ElementNotInteractableException)
             {
-                MessageBox.Show("需要手动操作！请在手动操作结束之后，点击此处的确定按钮", "需要手动操作", MessageBoxButton.OK);
+                MessageBox.Show("需要手动操作！请手动确认选课成功之后，点击此处的确定按钮", "需要手动操作", MessageBoxButton.OK);
             }
 
             Console.WriteLine("已按下关闭按钮。");
+            Logger.Log("已按下关闭按钮。");
         }
 
         public string GetSelectResult()

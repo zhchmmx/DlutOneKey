@@ -21,6 +21,7 @@ namespace DlutOneKey.Web
                 operations.SelectClassByClassId(classId);
                 string result = operations.GetSelectResult();
                 Console.WriteLine($"{classId} {result}。");
+                Logger.Log($"{classId} {result}。");
 
                 if (result.Contains("选课成功"))
                 {

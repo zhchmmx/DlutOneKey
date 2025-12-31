@@ -1,4 +1,5 @@
-﻿using DlutOneKey.Controls;
+﻿using System.ComponentModel;
+using DlutOneKey.Controls;
 using DlutOneKey.Web;
 using System.Text;
 using System.Windows;
@@ -27,7 +28,7 @@ namespace DlutOneKey
             MessageBox.Show("欢迎使用DLUT One Key一键选课软件！\n" +
                 "使用前请认真阅读以下说明：\n" +
                 "1.本软件原理为自动点击页面元素来实现自动选课，因此无法适配网页页面的实时变化。使用过程中必须有人值守。软件开发者对可能的误操作造成使用者的任何损失不负任何责任。\n" +
-                "2.软件使用前必须已知对应课程的教学班代码，才能正常使用本软件进行选课。教学班代码可在全校开课查询功能中查询。\n" +
+                "2.软件使用前必须已知对应课程的教学班代码，才能正常使用本软件进行选课。教学班代码可在全校开课查询功能或选课预览中查询。\n" +
                 "3.软件启动时会自动打开教务系统的登录页面，请在登录成功并进入选课页面后关闭所有其他标签页，以防软件出错。\n" +
                 "4.软件提供了手动一键选课和自动按顺序选课两种自动选课方式。如果需要使用自动按顺序选课，请在使用软件前，先按您偏好的顺序排列好教学班代码的顺序，在进行选课时会严格按照您排序的顺序进行依次尝试选课。\n" +
                 "5.由于软件在运行自动按顺序选课模式时，尝试选课速度较快，在进行多次尝试选课后，系统会提示操作过快，此时需要手动关闭提示窗口，方可继续进行自动选课。\n" +
@@ -96,6 +97,7 @@ namespace DlutOneKey
                 catch (OperationCanceledException)
                 {
                     Console.WriteLine("已跳过当前课程选课。");
+                    Logger.Log("已跳过当前课程选课。");
                     break;
                 }
                 MainTab.SelectedIndex = MainTab.SelectedIndex + 1;
@@ -123,6 +125,7 @@ namespace DlutOneKey
             {
                 MessageBox.Show("请先导入教学班代码列表。");
                 Console.WriteLine(e);
+                Logger.Log(e);
                 return classIds;
             }
 
@@ -134,7 +137,13 @@ namespace DlutOneKey
             {
                 _autoSelectCts.Cancel();
                 Console.WriteLine("已跳过当前课程选课。");
+                Logger.Log("已跳过当前课程选课。");
             }
+        }
+
+        private void MainWindow_Closing(object? sender, CancelEventArgs e)
+        {
+            
         }
     }
 }
