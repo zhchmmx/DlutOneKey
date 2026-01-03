@@ -96,7 +96,6 @@ namespace DlutOneKey
                 }
                 catch (OperationCanceledException)
                 {
-                    Console.WriteLine("已跳过当前课程选课。");
                     Logger.Log("已跳过当前课程选课。");
                     break;
                 }
@@ -124,7 +123,6 @@ namespace DlutOneKey
             catch (Exception e)
             {
                 MessageBox.Show("请先导入教学班代码列表。");
-                Console.WriteLine(e);
                 Logger.Log(e);
                 return classIds;
             }
@@ -136,7 +134,6 @@ namespace DlutOneKey
             if (_autoSelectCts != null && !_autoSelectCts.IsCancellationRequested)
             {
                 _autoSelectCts.Cancel();
-                Console.WriteLine("已跳过当前课程选课。");
                 Logger.Log("已跳过当前课程选课。");
             }
         }

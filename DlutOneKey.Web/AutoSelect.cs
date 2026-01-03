@@ -20,12 +20,12 @@ namespace DlutOneKey.Web
 
                 operations.SelectClassByClassId(classId);
                 string result = operations.GetSelectResult();
-                Console.WriteLine($"{classId} {result}。");
                 Logger.Log($"{classId} {result}。");
 
                 if (result.Contains("选课成功"))
                 {
-                    Console.WriteLine($"{classId}选课成功。停止该门课的自动选课。");
+                    Logger.Log($"{classId}选课成功。停止该门课的自动选课。");
+
                     break;
                 }
 

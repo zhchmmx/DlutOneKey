@@ -34,19 +34,32 @@ namespace DlutOneKey.Web
                 var resetButton = driver.FindElement(By.XPath("//div[1]/div/div/div/div[16]/input"));
                 resetButton.Click();
                 //输入教学班代码
-                var classIdInput = driver.FindElement(By.XPath("//*[@id=\"suitable-lessons\"]/div[1]/div/div/div/div[2]/input"));
+                var classIdInput =
+                    driver.FindElement(By.XPath("//*[@id=\"suitable-lessons\"]/div[1]/div/div/div/div[2]/input"));
                 classIdInput.SendKeys(classId);
                 //按下选课按钮
                 var selectButton = driver.FindElement(By.ClassName("course-select"));
                 selectButton.Click();
-                Console.WriteLine($"已按下 {classId} 的选课按钮。");
                 Logger.Log($"已按下 {classId} 的选课按钮。");
 
 
             }
+            catch (NoSuchElementException e)
+            {
+                try
+                {
+                    // 尝试查找退课按钮，如果找到，说明课程已选
+                    driver.FindElement(By.ClassName("drop-course"));
+                    Logger.Log($"课程 {classId} 已选择过，无需重复选择。");
+                }
+                catch (NoSuchElementException)
+                {
+                    // 如果也找不到退课按钮，则记录原始异常
+                    Logger.Log(e);
+                }
+            }
             catch (Exception e)
             {
-                Console.WriteLine(e);
                 Logger.Log(e);
             }
 
@@ -63,7 +76,6 @@ namespace DlutOneKey.Web
                 MessageBox.Show("需要手动操作！请手动确认选课成功之后，点击此处的确定按钮", "需要手动操作", MessageBoxButton.OK);
             }
 
-            Console.WriteLine("已按下关闭按钮。");
             Logger.Log("已按下关闭按钮。");
         }
 
