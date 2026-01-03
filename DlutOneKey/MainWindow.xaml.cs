@@ -103,6 +103,8 @@ namespace DlutOneKey
                 if (_autoSelectCts.Token.IsCancellationRequested)
                     break;
             }
+
+            Console.WriteLine("已完成本次自动选课，详细软件运行情况请查看日志。");
         }
 
         private List<string> GetCurrentClassIds()

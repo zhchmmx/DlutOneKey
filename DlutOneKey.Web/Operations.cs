@@ -46,17 +46,10 @@ namespace DlutOneKey.Web
             }
             catch (NoSuchElementException e)
             {
-                try
-                {
-                    // 尝试查找退课按钮，如果找到，说明课程已选
-                    driver.FindElement(By.ClassName("drop-course"));
-                    Logger.Log($"课程 {classId} 已选择过，无需重复选择。");
-                }
-                catch (NoSuchElementException)
-                {
-                    // 如果也找不到退课按钮，则记录原始异常
+
+
                     Logger.Log(e);
-                }
+
             }
             catch (Exception e)
             {
@@ -71,8 +64,19 @@ namespace DlutOneKey.Web
             {
                 closeButton.Click();
             }
-            catch (ElementNotInteractableException)
+            catch (ElementNotInteractableException e)
             {
+                try
+                {
+                    driver.FindElement(By.ClassName("drop-course"));
+                    Logger.Log("课程已选择过，无需重复选择。");
+                    return;
+                }
+                catch (ElementNotInteractableException)
+                {
+                    Logger.Log(e);
+                }
+
                 MessageBox.Show("需要手动操作！请手动确认选课成功之后，点击此处的确定按钮", "需要手动操作", MessageBoxButton.OK);
             }
 
